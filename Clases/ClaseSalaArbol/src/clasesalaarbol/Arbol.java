@@ -10,7 +10,6 @@ package clasesalaarbol;
 public class Arbol {
     
     private Nodo raiz;
-    Nodo get;
 
     public Nodo getRaiz() {
         return raiz;

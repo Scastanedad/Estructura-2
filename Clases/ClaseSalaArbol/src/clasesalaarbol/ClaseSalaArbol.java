@@ -24,6 +24,7 @@ public class ClaseSalaArbol {
         arbolito.agregar('Q');
         arbolito.imprimir(arbolito.getRaiz(), 0);
         arbolito.preorden(arbolito.getRaiz());
+        System.out.println("");
         arbolito.inorden(arbolito.getRaiz());
     }
     
