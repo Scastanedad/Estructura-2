@@ -26,6 +26,9 @@ public class ClaseSalaArbol {
         arbolito.preorden(arbolito.getRaiz());
         System.out.println("");
         arbolito.inorden(arbolito.getRaiz());
+        System.out.println("");
+        arbolito.posorden(arbolito.getRaiz());
+        System.out.println(arbolito.pesar(arbolito.getRaiz()));
     }
     
 }

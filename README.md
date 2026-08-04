@@ -128,3 +128,16 @@ Este metodo sigue las reglas de los arboles binarios de busqueda (ABB), es decir
         System.out.print(nodo.getDato() + "-");
 }
 ```
+
+### Obtener Peso
+
+```java
+    public int pesar(Nodo nodo) {
+            //Caso base para cuando ya no siga nada
+            if (nodo == null) {
+                return 0;
+            }
+            return 1 + pesar(nodo.getIzquierdo()) + pesar(nodo.getDerecho());
+        }
+}
+```

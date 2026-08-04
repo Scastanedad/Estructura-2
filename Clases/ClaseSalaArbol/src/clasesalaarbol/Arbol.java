@@ -87,4 +87,10 @@ public class Arbol {
         System.out.print(nodo.getDato() + "-");
         
 }
+    public int pesar(Nodo nodo) {
+            if (nodo == null) {
+                return 0;
+            }
+            return 1 + pesar(nodo.getIzquierdo()) + pesar(nodo.getDerecho());
+        }
 }
