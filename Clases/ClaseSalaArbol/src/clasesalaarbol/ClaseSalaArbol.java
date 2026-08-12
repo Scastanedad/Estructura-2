@@ -30,6 +30,8 @@ public class ClaseSalaArbol {
         arbolito.posorden(arbolito.getRaiz());
         System.out.println(arbolito.pesar(arbolito.getRaiz()));
         arbolito.preordenIT(arbolito.getRaiz());
+        arbolito.inordenIT(arbolito.getRaiz());
+        
     }
     
 }

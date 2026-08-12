@@ -96,16 +96,16 @@ public class Arbol {
             return 1 + pesar(nodo.getIzquierdo()) + pesar(nodo.getDerecho());
         }
     
-    public void impila(Stack pila, Nodo p,int tope){
+    public void impila(Stack pila, Nodo p){
         pila.push(p);
-        tope = tope + 1;
         }
     
-    public void campila(Stack<Nodo> pila, int tope){
+    public Nodo campila(Stack<Nodo> pila){
     if (!pila.isEmpty()){
-        pila.pop();
-        tope = tope - 1;
+        return pila.pop();
+        
     }
+    return null;
     }
      public static int getcol(int h) {
         if (h == 1) {
@@ -149,18 +149,56 @@ public class Arbol {
        
    public void preordenIT( Nodo raiz){
        Stack <Nodo> pila = new Stack <>();
-       int tope = 1;
        Nodo p = raiz;
        
        do {
            if ( p != null){
-               System.out.println(p.getDato());
-               impila(pila,p,tope);
+               System.out.print(p.getDato());
+               impila(pila,p);
                p = p.getIzquierdo();
            } else {
-               campila(pila,tope);
-               p = p.getDerecho();
-           }
-       }while ( tope != 0 || p != null);
+               p = campila(pila);
+               p = p.getDerecho();}
+           
+       }while ( !pila.isEmpty()  || p != null);
+       System.out.println("");
    }
+   
+      public void inordenIT( Nodo raiz){
+       Stack <Nodo> pila = new Stack <>();
+       Nodo p = raiz;
+       
+       do {
+           if ( p != null){
+               impila(pila,p);
+               p = p.getIzquierdo();
+           } else {
+               p = campila(pila);
+               System.out.print(p.getDato());
+               p = p.getDerecho();}
+           
+       }while ( !pila.isEmpty()  || p != null);
+       System.out.println("");
+   }
+       public void posordenIT( Nodo raiz){
+       Stack <Nodo> pila = new Stack <>();
+       Nodo p = raiz;
+       
+       do {
+           if ( p != null){
+               impila(pila,p);
+               p = p.getIzquierdo();
+               
+           } else {
+               System.out.print(p.getDato());
+               p = campila(pila);
+               p = p.getDerecho();}
+               
+           
+       }while ( !pila.isEmpty()  || p != null);
+   }
+      
+   
+ 
 }
+
