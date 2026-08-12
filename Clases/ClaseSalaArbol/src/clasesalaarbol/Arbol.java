@@ -4,6 +4,8 @@
  */
 package clasesalaarbol;
 
+import java.util.Stack;
+
 /**
  * @author Leryl💜
  */
@@ -93,4 +95,72 @@ public class Arbol {
             }
             return 1 + pesar(nodo.getIzquierdo()) + pesar(nodo.getDerecho());
         }
+    
+    public void impila(Stack pila, Nodo p,int tope){
+        pila.push(p);
+        tope = tope + 1;
+        }
+    
+    public void campila(Stack<Nodo> pila, int tope){
+    if (!pila.isEmpty()){
+        pila.pop();
+        tope = tope - 1;
+    }
+    }
+     public static int getcol(int h) {
+        if (h == 1) {
+            return 1;
+        }
+        return getcol(h - 1) + getcol(h - 1) + 1;
+    }
+    
+    public static void printTree(char[][] M, Nodo root, int col, int row, int height) {
+        if (root == null) {
+            return;
+        }
+        M[row][col] = root.getDato();
+        printTree(M, root.getIzquierdo(), col - (int) Math.pow(2, height - 2), row + 1, height - 1);
+        printTree(M, root.getDerecho(), col + (int) Math.pow(2, height - 2), row + 1, height - 1);
+    }
+
+    public void TreePrinter() {
+        int h = alturaArbol(this.raiz);
+        int col = getcol(h);
+        char[][] M = new char[h][col];
+        printTree(M, this.raiz, col / 2, 0, h);
+        for (int i = 0; i < h; i++) {
+            for (int j = 0; j < col; j++) {
+                if (M[i][j] == 0) {
+                    System.out.print("  ");
+                } else {
+                    System.out.print(M[i][j] + " ");
+                }
+            }
+            System.out.println();
+        }
+    }
+    
+    public static int alturaArbol(Nodo n1) {
+        if (n1 == null) {
+            return 0;
+        }
+        return Math.max(alturaArbol(n1.getIzquierdo()), alturaArbol(n1.getDerecho())) + 1;
+    }
+       
+   public void preordenIT( Nodo raiz){
+       Stack <Nodo> pila = new Stack <>();
+       int tope = 1;
+       Nodo p = raiz;
+       
+       do {
+           if ( p != null){
+               System.out.println(p.getDato());
+               impila(pila,p,tope);
+               p = p.getIzquierdo();
+           } else {
+               campila(pila,tope);
+               p = p.getDerecho();
+           }
+       }while ( tope != 0 || p != null);
+   }
 }

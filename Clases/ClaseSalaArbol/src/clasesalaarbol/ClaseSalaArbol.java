@@ -22,13 +22,14 @@ public class ClaseSalaArbol {
         arbolito.agregar('G');
         arbolito.agregar('P');
         arbolito.agregar('Q');
-        arbolito.imprimir(arbolito.getRaiz(), 0);
+        arbolito.TreePrinter();
         arbolito.preorden(arbolito.getRaiz());
         System.out.println("");
         arbolito.inorden(arbolito.getRaiz());
         System.out.println("");
         arbolito.posorden(arbolito.getRaiz());
         System.out.println(arbolito.pesar(arbolito.getRaiz()));
+        arbolito.preordenIT(arbolito.getRaiz());
     }
     
 }
