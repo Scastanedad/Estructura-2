@@ -24,7 +24,8 @@ public class Arbol {
 
     public Arbol() {
         this.raiz = null;
-    }
+    } 
+    
     public void agregar (char valor){
         Nodo newnodo = new Nodo(valor);
         if(this.raiz == null){
@@ -34,7 +35,8 @@ public class Arbol {
             agregar_recursivo(this.raiz, newnodo);
         }
         
-    }
+    } 
+    
     public void agregar_recursivo(Nodo nodo, Nodo newnodo){
         if (newnodo.getDato()<nodo.getDato()){
             if (nodo.getIzquierdo()== null){
@@ -52,6 +54,7 @@ public class Arbol {
             }
         }
     }
+    
     public void imprimir ( Nodo n1 ,int nivel ){
         if ( n1 != null ){
             imprimir ( n1.getDerecho() , nivel+1 );
@@ -89,6 +92,7 @@ public class Arbol {
         System.out.print(nodo.getDato() + "-");
         
 }
+    
     public int pesar(Nodo nodo) {
             if (nodo == null) {
                 return 0;
@@ -106,7 +110,8 @@ public class Arbol {
         
     }
     return null;
-    }
+    } 
+    
     public static int getcol(int h) {
         if (h == 1) {
             return 1;
