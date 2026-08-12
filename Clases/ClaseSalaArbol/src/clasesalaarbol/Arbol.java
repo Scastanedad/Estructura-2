@@ -7,7 +7,7 @@ package clasesalaarbol;
 import java.util.Stack;
 
 /**
- * @author Leryl💜
+ * @author Sneda 
  */
 public class Arbol {
     
@@ -107,7 +107,7 @@ public class Arbol {
     }
     return null;
     }
-     public static int getcol(int h) {
+    public static int getcol(int h) {
         if (h == 1) {
             return 1;
         }
@@ -147,7 +147,7 @@ public class Arbol {
         return Math.max(alturaArbol(n1.getIzquierdo()), alturaArbol(n1.getDerecho())) + 1;
     }
        
-   public void preordenIT( Nodo raiz){
+    public void preordenIT( Nodo raiz){
        Stack <Nodo> pila = new Stack <>();
        Nodo p = raiz;
        
@@ -164,7 +164,7 @@ public class Arbol {
        System.out.println("");
    }
    
-      public void inordenIT( Nodo raiz){
+    public void inordenIT( Nodo raiz){
        Stack <Nodo> pila = new Stack <>();
        Nodo p = raiz;
        
@@ -180,7 +180,8 @@ public class Arbol {
        }while ( !pila.isEmpty()  || p != null);
        System.out.println("");
    }
-       public void posordenIT( Nodo raiz){
+   
+    public void posordenIT( Nodo raiz){
        Stack <Nodo> pila = new Stack <>();
        Nodo p = raiz;
        
@@ -190,7 +191,6 @@ public class Arbol {
                p = p.getIzquierdo();
                
            } else {
-               System.out.print(p.getDato());
                p = campila(pila);
                p = p.getDerecho();}
                
