@@ -186,21 +186,29 @@ public class Arbol {
        System.out.println("");
    }
    
-    public void posordenIT( Nodo raiz){
+     public void posordenIT( Nodo raiz){
        Stack <Nodo> pila = new Stack <>();
        Nodo p = raiz;
-       
+       Nodo visitado = null;
+
        do {
            if ( p != null){
                impila(pila,p);
                p = p.getIzquierdo();
-               
+
            } else {
-               p = campila(pila);
-               p = p.getDerecho();}
-               
-           
+               Nodo tope = pila.peek();
+               if ( tope.getDerecho() != null && tope.getDerecho() != visitado){
+                   p = tope.getDerecho();
+               } else {
+                   System.out.print(tope.getDato());
+                   visitado = campila(pila);
+               }
+           }
+
+
        }while ( !pila.isEmpty()  || p != null);
+       System.out.println("");
    }
       
    
