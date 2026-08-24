@@ -26,6 +26,20 @@ public class Arbol {
         this.raiz = null;
     } 
     
+    public void mostrarHojas(Nodo nodo) {
+    if (nodo == null) {
+        return;
+    }
+
+    // Si no tiene hijos, es una hoja
+    if (nodo.getIzquierdo() == null && nodo.getDerecho() == null) {
+        System.out.print(nodo.getDato() + "-");
+        return;
+    }
+
+    mostrarHojas(nodo.getIzquierdo());
+    mostrarHojas(nodo.getDerecho());
+}
     public void agregar (char valor){
         Nodo newnodo = new Nodo(valor);
         if(this.raiz == null){
