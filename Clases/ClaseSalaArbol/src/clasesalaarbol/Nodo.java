@@ -5,16 +5,16 @@
 package clasesalaarbol;
 
 /**
- * @author Leryl💜
+ * @author Scastanedad
  */
 public class Nodo {
     //Atributo
-    private char dato;
+    private int dato;
     private Nodo izquierdo;
     private Nodo derecho;
     //Metodos
 
-    public Nodo(char dato) {
+    public Nodo(int dato) {
         this.dato = dato;
         this.izquierdo = null;
         this.derecho = null;
@@ -22,7 +22,7 @@ public class Nodo {
         
     }
 
-    public void setDato(char dato) {
+    public void setDato(int dato) {
         this.dato = dato;
     }
 
@@ -34,7 +34,7 @@ public class Nodo {
         this.derecho = derecho;
     }
 
-    public char getDato() {
+    public int getDato() {
         return dato;
     }
 
