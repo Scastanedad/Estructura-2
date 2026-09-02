@@ -4,6 +4,8 @@
  */
 package arbolavl_sc;
 
+import java.util.Stack;
+
 /**
  *
  * @author Scastanedad
@@ -24,8 +26,8 @@ public class Arbol {
     }
  
     private Nodo encontrarMinimo(Nodo nodo) {
-        while (nodo.izquierdo != null) {
-            nodo = nodo.izquierdo;
+        while (nodo.getIzquierdo() != null) {
+            nodo = nodo.getIzquierdo();
         }
         return nodo;
     }
@@ -37,7 +39,7 @@ public class Arbol {
         if (nodo == null) {
             return nodo;
         }
- 
+
         if (valor < nodo.getValor()) {
             nodo.setIzquierdo(eliminarRec(nodo.getIzquierdo(), valor));
         } else if (valor > nodo.getValor()) {
@@ -48,12 +50,34 @@ public class Arbol {
             } else if (nodo.getDerecho() == null) {
                 return nodo.getIzquierdo();
             }
- 
+
             Nodo temp = encontrarMinimo(nodo.getDerecho());
             nodo.setValor(temp.getValor());
             nodo.setDerecho(eliminarRec(nodo.getDerecho(), temp.getValor()));
         }
- 
+
+        nodo.setHeight(1 + Math.max(AlturaNodo(nodo.getIzquierdo()), AlturaNodo(nodo.getDerecho())));
+        int fe = factor_equilibrio(nodo);
+
+        // Izquierda - Izquierda
+        if (fe > 1 && factor_equilibrio(nodo.getIzquierdo()) >= 0) {
+            return rotacion_der(nodo);
+        }
+        // Izquierda - Derecha
+        if (fe > 1 && factor_equilibrio(nodo.getIzquierdo()) < 0) {
+            nodo.setIzquierdo(rotacion_izq(nodo.getIzquierdo()));
+            return rotacion_der(nodo);
+        }
+        // Derecha - Derecha
+        if (fe < -1 && factor_equilibrio(nodo.getDerecho()) <= 0) {
+            return rotacion_izq(nodo);
+        }
+        // Derecha - Izquierda
+        if (fe < -1 && factor_equilibrio(nodo.getDerecho()) > 0) {
+            nodo.setDerecho(rotacion_der(nodo.getDerecho()));
+            return rotacion_izq(nodo);
+        }
+
         return nodo;
     }
     public static int getcol(int h) {
@@ -130,8 +154,8 @@ public class Arbol {
         Nodo temp = X.getDerecho();
         X.setDerecho(Y);
         Y.setIzquierdo(temp);
-        X.setHeight(Math.max(AlturaNodo(Y.getIzquierdo()), AlturaNodo(Y.getDerecho()) + 1));
-        Y.setHeight(Math.max(AlturaNodo(X.getIzquierdo()), AlturaNodo(X.getDerecho()) + 1));
+        Y.setHeight(Math.max(AlturaNodo(Y.getIzquierdo()), AlturaNodo(Y.getDerecho())) + 1);
+        X.setHeight(Math.max(AlturaNodo(X.getIzquierdo()), AlturaNodo(X.getDerecho())) + 1);
         return X;
     }
 
@@ -140,8 +164,8 @@ public class Arbol {
         Nodo temp = Y.getIzquierdo();
         Y.setIzquierdo(X);
         X.setDerecho(temp);
-        X.setHeight(Math.max(AlturaNodo(X.getDerecho()), AlturaNodo(X.getIzquierdo()) + 1));
-        Y.setHeight(Math.max(AlturaNodo(Y.getDerecho()), AlturaNodo(Y.getIzquierdo()) + 1));
+        X.setHeight(Math.max(AlturaNodo(X.getIzquierdo()), AlturaNodo(X.getDerecho())) + 1);
+        Y.setHeight(Math.max(AlturaNodo(Y.getIzquierdo()), AlturaNodo(Y.getDerecho())) + 1);
         return Y;
     }
 
@@ -162,19 +186,22 @@ public class Arbol {
         }
         nodo.setHeight(1 + Math.max(AlturaNodo(nodo.getIzquierdo()), AlturaNodo(nodo.getDerecho())));
         int fe = factor_equilibrio(nodo);
-        if (fe > 1 & factor_equilibrio(nodo.getDerecho()) >= 0) {
-            System.out.println("rotacion derecha");
+
+        // Izquierda - Izquierda
+        if (fe > 1 && factor_equilibrio(nodo.getIzquierdo()) >= 0) {
             return rotacion_der(nodo);
         }
-        if (fe < -1 && factor_equilibrio(nodo.getIzquierdo()) <= 0) {
-            System.out.println("Rotacion izquierda");
-            return rotacion_izq(nodo);
-        }
+        // Izquierda - Derecha
         if (fe > 1 && factor_equilibrio(nodo.getIzquierdo()) < 0) {
             nodo.setIzquierdo(rotacion_izq(nodo.getIzquierdo()));
             return rotacion_der(nodo);
         }
-        if (fe < -1 && factor_equilibrio(nodo.getIzquierdo()) > 0) {
+        // Derecha - Derecha
+        if (fe < -1 && factor_equilibrio(nodo.getDerecho()) <= 0) {
+            return rotacion_izq(nodo);
+        }
+        // Derecha - Izquierda
+        if (fe < -1 && factor_equilibrio(nodo.getDerecho()) > 0) {
             nodo.setDerecho(rotacion_der(nodo.getDerecho()));
             return rotacion_izq(nodo);
         }
@@ -211,7 +238,24 @@ public Nodo delete(Nodo root, int valor) {
         int balance = factor_equilibrio(root);
 
         // Rebalancear el árbol
-        // (código para realizar las rotaciones necesarias según el balance)
+        // Izquierda - Izquierda
+        if (balance > 1 && factor_equilibrio(root.getIzquierdo()) >= 0) {
+            return rotacion_der(root);
+        }
+        // Izquierda - Derecha
+        if (balance > 1 && factor_equilibrio(root.getIzquierdo()) < 0) {
+            root.setIzquierdo(rotacion_izq(root.getIzquierdo()));
+            return rotacion_der(root);
+        }
+        // Derecha - Derecha
+        if (balance < -1 && factor_equilibrio(root.getDerecho()) <= 0) {
+            return rotacion_izq(root);
+        }
+        // Derecha - Izquierda
+        if (balance < -1 && factor_equilibrio(root.getDerecho()) > 0) {
+            root.setDerecho(rotacion_der(root.getDerecho()));
+            return rotacion_izq(root);
+        }
         return root;
     }
 
@@ -222,6 +266,66 @@ public Nodo delete(Nodo root, int valor) {
             node = node.getIzquierdo();
         }
         return minValue;
+    }
+
+    public int peso() {
+        if (raiz == null) {
+            return 0;
+        }
+
+        int total = 0;
+        Stack<Nodo> pila = new Stack<>();
+        pila.push(raiz);
+
+        while (!pila.isEmpty()) {
+            Nodo actual = pila.pop();
+            total++;
+
+            if (actual.getIzquierdo() != null) {
+                pila.push(actual.getIzquierdo());
+            }
+
+            if (actual.getDerecho() != null) {
+                pila.push(actual.getDerecho());
+            }
+        }
+
+        return total;
+    }
+
+    public String tioCompleto(int dato) {
+        Nodo actual = raiz;
+        Nodo padre = null;
+        Nodo abuelo = null;
+
+        while (actual != null && actual.getValor() != dato) {
+            abuelo = padre;
+            padre = actual;
+
+            if (dato < actual.getValor()) {
+                actual = actual.getIzquierdo();
+            } else {
+                actual = actual.getDerecho();
+            }
+        }
+
+        if (actual == null) {
+            return "El nodo no existe";
+        }
+
+        if (padre == null || abuelo == null) {
+            return "El nodo no tiene tio";
+        }
+
+        if (abuelo.getIzquierdo() == padre && abuelo.getDerecho() != null) {
+            return "Tio de " + dato + ": " + abuelo.getDerecho().getValor();
+        }
+
+        if (abuelo.getDerecho() == padre && abuelo.getIzquierdo() != null) {
+            return "Tio de " + dato + ": " + abuelo.getIzquierdo().getValor();
+        }
+
+        return "El nodo no tiene tio";
     }
 
 }

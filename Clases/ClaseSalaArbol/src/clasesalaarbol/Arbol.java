@@ -143,10 +143,15 @@ public class Arbol {
         int h = alturaArbol(this.raiz);
         int col = getcol(h);
         int[][] M = new int[h][col];
+        for (int i = 0; i < h; i++) {
+            for (int j = 0; j < col; j++) {
+                M[i][j] = -1;
+            }
+        }
         printTree(M, this.raiz, col / 2, 0, h);
         for (int i = 0; i < h; i++) {
             for (int j = 0; j < col; j++) {
-                if (M[i][j] == 0) {
+                if (M[i][j] == -1) {
                     System.out.print("  ");
                 } else {
                     System.out.print(M[i][j] + " ");
@@ -238,8 +243,14 @@ public class Arbol {
         
         // El tío es el hijo del abuelo que no es el padre
         if (abuelo.getIzquierdo() == padre) {
+            if (abuelo.getDerecho() == null) {
+                return 0; // El abuelo no tiene otro hijo, no hay tío
+            }
             return abuelo.getDerecho().getDato();
         } else {
+            if (abuelo.getIzquierdo() == null) {
+                return 0; // El abuelo no tiene otro hijo, no hay tío
+            }
             return abuelo.getIzquierdo().getDato();
         }
     }

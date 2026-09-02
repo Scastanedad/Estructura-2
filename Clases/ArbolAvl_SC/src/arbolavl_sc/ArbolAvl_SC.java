@@ -22,7 +22,7 @@ public class ArbolAvl_SC {
         arbolito.TreePrinter();
         
         System.out.println("\n=== ELIMINANDO EL ELEMENTO 100 ===");
-        arbolito.delete(arbolito.getRaiz(), 100);
+        arbolito.eliminar(100);
         
         System.out.println("\n=== IMPRESION DEL ARBOL TRAS LA ELIMINACION ===");
         arbolito.TreePrinter();
